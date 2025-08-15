@@ -62,3 +62,49 @@ visitarPagina("Página 1");
 visitarPagina("Página 2");
 retroceder();
 adelantar();
+
+//  segundo caso con COLA
+
+class Cola {
+    constructor() {
+        this.items = [];
+    }
+
+    encolar(elemento) { // enqueue
+        this.items.push(elemento);
+    }
+
+    desencolar() { // dequeue
+        return this.items.shift();
+    }
+
+    verPrimero() {
+        return this.items[0];
+    }
+
+    estaVacia() {
+        return this.items.length === 0;
+    }
+}
+
+let salaUrgencias = new Cola();
+
+function llegadaPaciente(nombre) {
+    salaUrgencias.encolar(nombre);
+    console.log(`Paciente ${nombre} ha llegado y está en espera.`);
+}
+
+function atenderPaciente() {
+    if (!salaUrgencias.estaVacia()) {
+        let paciente = salaUrgencias.desencolar();
+        console.log(`Atendiendo a: ${paciente}`);
+    } else {
+        console.log("No hay pacientes en espera");
+    }
+}
+
+
+llegadaPaciente("Ana");
+llegadaPaciente("Luis");
+atenderPaciente();
+atenderPaciente();
